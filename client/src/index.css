@@ -1,0 +1,139 @@
+:root {
+  --bg: #0b0f1a;
+  --surface: #131929;
+  --surface2: #1c2540;
+  --border: rgba(255,255,255,0.07);
+  --accent-lost: #ff4d4d;
+  --accent-found: #22d3a0;
+  --accent-blue: #4f8ef7;
+  --text: #e8eaf0;
+  --muted: #6b7595;
+  --radius: 14px;
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+h1,h2,h3,h4,h5 { font-family: var(--font-head); line-height: 1.2; }
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+  border: none;
+  outline: none;
+}
+
+input, textarea, select {
+  font-family: var(--font-body);
+  font-size: 14px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 10px 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color .2s;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--accent-blue); }
+
+select option { background: var(--surface2); }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+
+/* Badges */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 20px; font-size: 12px;
+  font-weight: 600; font-family: var(--font-head);
+}
+.badge-lost  { background: rgba(255,77,77,.15); color: var(--accent-lost); }
+.badge-found { background: rgba(34,211,160,.15); color: var(--accent-found); }
+.badge-resolved { background: rgba(100,100,120,.2); color: var(--muted); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 10px 22px; border-radius: 8px;
+  font-family: var(--font-head); font-weight: 600; font-size: 14px;
+  transition: all .2s;
+}
+.btn-primary   { background: var(--accent-blue); color: #fff; }
+.btn-primary:hover { filter: brightness(1.15); transform: translateY(-1px); }
+.btn-danger    { background: var(--accent-lost); color: #fff; }
+.btn-danger:hover { filter: brightness(1.15); }
+.btn-ghost  { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+.btn-ghost:hover { background: var(--surface2); }
+.btn-success { background: var(--accent-found); color: #0b0f1a; }
+.btn-success:hover { filter: brightness(1.1); }
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+
+/* Form */
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+.form-group label { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+
+/* Grid */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.7);
+  backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn .2s ease;
+}
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  width: 100%; max-width: 580px;
+  max-height: 90vh; overflow-y: auto;
+  padding: 32px;
+  animation: slideUp .25s ease;
+}
+@keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+@keyframes slideUp { from { transform:translateY(30px); opacity:0 } to { transform:translateY(0); opacity:1 } }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 30px; right: 30px;
+  padding: 14px 22px; border-radius: 10px;
+  font-weight: 600; font-size: 14px;
+  z-index: 9999;
+  animation: slideUp .3s ease;
+}
+.toast-success { background: var(--accent-found); color: #0b0f1a; }
+.toast-error   { background: var(--accent-lost);  color: #fff; }
